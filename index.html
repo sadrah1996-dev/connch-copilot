@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="A quick browser-based check of internet access, DNS, device clock, and Naproxen server reachability.">
+    <title>ConnCh — Connection check</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ConnCh home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>connch<span class="brand-dot">.</span></span>
+      </a>
+      <span class="top-note"><span class="live-dot"></span> CLIENT-SIDE DIAGNOSTICS</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CONNECTION DIAGNOSTICS</div>
+        <h1>Find where<br>the connection <span>breaks.</span></h1>
+        <p class="intro-copy">A quick check of your internet path, DNS, device clock, and reachability to our servers. No software to install.</p>
+        <button id="run-check" class="run-button" type="button">
+          <span class="button-label">Run connection check</span>
+          <span class="button-icon" aria-hidden="true">↗</span>
+        </button>
+        <div id="run-meta" class="run-meta">Usually takes 5–10 seconds <span aria-hidden="true">·</span> Results stay in this browser</div>
+      </section>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> TEST RESULTS</div>
+            <h2 id="results-heading">Your connection snapshot</h2>
+          </div>
+          <span id="overall-status" class="overall-status">NOT RUN</span>
+        </div>
+
+        <div id="status-summary" class="status-summary" role="status" aria-live="polite">
+          <span class="summary-icon" aria-hidden="true">i</span>
+          <span>Run the check to see which parts of your connection are responding.</span>
+        </div>
+
+        <div class="check-grid">
+          <article class="check-card" id="card-internet">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5a13 13 0 0 1 17 0M6.8 13a8 8 0 0 1 10.4 0M10 16.4a3 3 0 0 1 4 0M12 20h.01"/></svg></span>
+              <span class="status-pill">NOT RUN</span>
+            </div>
+            <h3>Internet access</h3>
+            <p class="card-description">Can this browser reach independent public internet endpoints?</p>
+            <div class="card-result" data-result>Waiting for check</div>
+            <div class="card-foot">Two independent HTTPS probes</div>
+          </article>
+
+          <article class="check-card" id="card-dns">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="status-pill">NOT RUN</span>
+            </div>
+            <h3>DNS lookup</h3>
+            <p class="card-description">Can a public DNS-over-HTTPS resolver find our server hostnames?</p>
+            <div class="card-result" data-result>Waiting for check</div>
+            <div class="card-foot">Reference lookup via Google Public DNS</div>
+          </article>
+
+          <article class="check-card" id="card-clock">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span class="status-pill">NOT RUN</span>
+            </div>
+            <h3>System clock</h3>
+            <p class="card-description">Is your device time close to the time from this site’s server?</p>
+            <div class="card-result" data-result>Waiting for check</div>
+            <div class="card-foot">Compares your clock to the server Date header</div>
+          </article>
+
+          <article class="check-card" id="card-browser">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+              <span class="status-pill">NOT RUN</span>
+            </div>
+            <h3>Browser &amp; device</h3>
+            <p class="card-description">Basic browser online status and secure-page context.</p>
+            <div class="card-result" data-result>Waiting for check</div>
+            <div class="card-foot">A quick local capability check</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="servers" aria-labelledby="servers-heading">
+        <div class="section-heading server-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> NAPROXEN INFRASTRUCTURE</div>
+            <h2 id="servers-heading">Server reachability</h2>
+          </div>
+          <span id="server-count" class="server-count">3 LOCATIONS</span>
+        </div>
+        <p class="section-copy">A short HTTPS connection attempt to each host. Successful probes confirm the host answered, not that a particular app is healthy.</p>
+        <div class="server-list">
+          <article class="server-row" id="server-ir">
+            <span class="server-indicator" aria-hidden="true"></span>
+            <div class="server-name"><h3>IR tunnel</h3><span>x.nl01.naproxen.bytheds.com</span></div>
+            <span class="server-address">91.220.113.202</span>
+            <span class="server-result">NOT RUN</span>
+          </article>
+          <article class="server-row" id="server-nl">
+            <span class="server-indicator" aria-hidden="true"></span>
+            <div class="server-name"><h3>NL01</h3><span>nl01.naproxen.bytheds.com</span></div>
+            <span class="server-address">45.252.181.25</span>
+            <span class="server-result">NOT RUN</span>
+          </article>
+          <article class="server-row" id="server-de">
+            <span class="server-indicator" aria-hidden="true"></span>
+            <div class="server-name"><h3>DE01</h3><span>de01.naproxen.bytheds.com</span></div>
+            <span class="server-address">92.119.90.174</span>
+            <span class="server-result">NOT RUN</span>
+          </article>
+        </div>
+        <p class="server-note">These probes use HTTPS hostnames. A failure can be caused by DNS, routing, a blocked connection, or a TLS certificate/configuration issue; browsers cannot reliably tell which one from a failed cross-origin request.</p>
+      </section>
+
+      <section class="guide" aria-labelledby="guide-heading">
+        <div class="guide-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> WHAT THE RESULTS MEAN</div>
+          <h2 id="guide-heading">Narrow it down.</h2>
+        </div>
+        <div class="guide-list">
+          <article><span class="guide-number">01</span><div><h3>Internet fails on multiple endpoints</h3><p>Check Wi-Fi/mobile data, router status, captive-portal sign-in, and your ISP. Try another network to compare.</p></div></article>
+          <article><span class="guide-number">02</span><div><h3>Internet works, but DNS lookup fails</h3><p>This reference DNS check or its route may be blocked. Compare on another network; if only hostname access fails, review your device or router DNS settings.</p></div></article>
+          <article><span class="guide-number">03</span><div><h3>Server fails, while other checks pass</h3><p>Try the same hostname from another network. The issue may be specific to the route, server TLS setup, or server availability.</p></div></article>
+          <article><span class="guide-number">04</span><div><h3>Clock is off, or only one app fails</h3><p>Enable automatic date, time, and time zone. If the clock is correct, check the app’s status, proxy/VPN, firewall, and its own error message.</p></div></article>
+        </div>
+      </section>
+
+      <aside class="limits-note">
+        <span class="limits-mark" aria-hidden="true">!</span>
+        <p><strong>A browser check has limits.</strong> It cannot inspect your ISP, the DNS resolver configured by your device, firewall rules, or arbitrary app health. The DNS result uses Google Public DNS as a reference. This page sends diagnostic requests only to the listed public endpoints and your three configured hosts.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="./" aria-label="ConnCh home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>connch<span class="brand-dot">.</span></span>
+      </a>
+      <span>Simple checks. Clear next steps.</span>
+    </footer>
+  </body>
+</html>
